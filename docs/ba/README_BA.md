@@ -1,19 +1,22 @@
 # TravelGo – Bộ tài liệu BA
 
-**Tài liệu tiếng Việt đầy đủ:** [Mở bộ tài liệu phân tích nghiệp vụ TravelGo](./BA_TRAVELGO_TIENg_VIET.md)
+## Cấu trúc tài liệu BA chuẩn
 
-Tài liệu tổng hợp phạm vi sản phẩm, yêu cầu chức năng, ca sử dụng, quy tắc nghiệp vụ, tiêu chí chấp nhận, mô hình dữ liệu/ERD, API, Product Backlog, Admin Web, AI, lộ trình MVP/Giai đoạn 2/Giai đoạn 3 và các câu hỏi cần PO xác nhận.
+- [PRD](./PRD.md): mục tiêu, vấn đề, phạm vi và yêu cầu sản phẩm.
+- [Functional Requirements](./requirements/functional-requirements.md): chức năng hệ thống phải hỗ trợ.
+- [Non-functional Requirements](./requirements/non-functional-requirements.md): chất lượng, bảo mật, hiệu năng và ràng buộc.
+- [User Stories](./user-stories/user-stories.md): nhu cầu theo Actor, Epic, liên kết FR và AC.
+- [Flows](./flows/MAIN_USER_FLOW.md): Main Flow và các luồng Authentication, Trip Management, Trip Planning, Group Fund, Booking, Settlement.
+- [Use Case Catalog](./use-cases/README.md): danh mục UC và mẫu cấu trúc; từng UC có file đặc tả riêng.
 
 ## Main Flow & Activity Diagrams
-- [Main User Flow theo Actor](./flows/MAIN_USER_FLOW.md): Luồng nghiệp vụ tổng thể, happy path, ngoại lệ và liên kết UC/User Story.
-- [Actor Activity Diagrams](./flows/ACTOR_ACTIVITY_DIAGRAMS.md): Activity Diagram cho Guest, Member, Organizer, Editor, AI Agent, Admin; Booking và Group Fund/Settlement.
+- [Main User Flow theo Actor](./flows/MAIN_USER_FLOW.md)
+- [Actor Activity Diagrams](./flows/ACTOR_ACTIVITY_DIAGRAMS.md): Guest, Member, Organizer, Editor, AI Agent, Admin, Booking và Group Fund.
 
-Các tài liệu chuyên đề trước đây vẫn được giữ nguyên để tham khảo. Bản tiếng Việt tổng hợp là tài liệu ưu tiên đọc và rà soát. Những nội dung phụ thuộc đối tác, pháp lý, ngân sách hoặc chưa được PO quyết định đều được ghi là **cần xác nhận**, không được hiểu là đã triển khai hay đã được kiểm chứng.
+## Tài liệu tổng hợp và chuyên đề hiện có
+- [BA TravelGo – bản tổng hợp tiếng Việt](./BA_TRAVELGO_TIENg_VIET.md)
+- Các file đánh số 01 đến 22: tài liệu nền, chuyên đề và nghiên cứu đã có trước khi phân loại theo cấu trúc chuẩn.
+- [BA Work Checklist](./BA_WORK_CHECKLIST.md)
 
-## Các tài liệu nền
-- `01_product_scope_and_problem.md` đến `14_glossary_and_open_questions.md`: các tài liệu nền và nghiên cứu.
-- `15_discovery_and_places.md` đến `22_delivery_roadmap.md`: các tài liệu chuyên đề mở rộng.
-- `BA_WORK_CHECKLIST.md`: danh sách công việc BA.
-
-## Nguyên tắc
-Không xóa tài liệu cũ; cập nhật theo quyết định PO; giữ phân biệt giữa dữ liệu đã xác nhận, giả định và câu hỏi còn mở.
+## Trạng thái và nguyên tắc
+Các tài liệu mới là **BA proposal / Proposed**, chưa phải yêu cầu được PO phê duyệt. Không coi giả định hoặc proto-persona là kết quả nghiên cứu. Các quy tắc quỹ, thanh toán, booking, quyền thành viên, AI và MVP chưa chốt đều phải được PO xác nhận. Tài liệu cũ được giữ nguyên, không xóa.
