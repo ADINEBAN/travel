@@ -4,6 +4,10 @@
 
 Tài liệu tổng hợp phạm vi sản phẩm, yêu cầu chức năng, ca sử dụng, quy tắc nghiệp vụ, tiêu chí chấp nhận, mô hình dữ liệu/ERD, API, Product Backlog, Admin Web, AI, lộ trình MVP/Giai đoạn 2/Giai đoạn 3 và các câu hỏi cần PO xác nhận.
 
+## Main Flow & Activity Diagrams
+- [Main User Flow theo Actor](./flows/MAIN_USER_FLOW.md): Luồng nghiệp vụ tổng thể, happy path, ngoại lệ và liên kết UC/User Story.
+- [Actor Activity Diagrams](./flows/ACTOR_ACTIVITY_DIAGRAMS.md): Activity Diagram cho Guest, Member, Organizer, Editor, AI Agent, Admin; Booking và Group Fund/Settlement.
+
 Các tài liệu chuyên đề trước đây vẫn được giữ nguyên để tham khảo. Bản tiếng Việt tổng hợp là tài liệu ưu tiên đọc và rà soát. Những nội dung phụ thuộc đối tác, pháp lý, ngân sách hoặc chưa được PO quyết định đều được ghi là **cần xác nhận**, không được hiểu là đã triển khai hay đã được kiểm chứng.
 
 ## Các tài liệu nền
