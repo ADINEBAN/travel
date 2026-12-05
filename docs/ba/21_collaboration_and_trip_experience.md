@@ -1,33 +1,33 @@
-# Collaboration & Trip Experience
+# Cộng tác và trải nghiệm chuyến đi
 
-## Voting
-Organizer/Editor creates poll for place, accommodation or schedule; sets options, close time and single/multi-select policy. Eligible members vote; poll result informs but does not automatically change trip.
-AC: one eligible vote per poll under configured policy; closed poll rejects changes; Organizer confirms final selection.
+## Bình chọn
+Người tổ chức/Editor tạo poll cho địa điểm, nơi ở hoặc lịch trình; đặt lựa chọn, thời hạn và chính sách chọn một/nhiều. Thành viên đủ điều kiện bình chọn; kết quả hỗ trợ quyết định nhưng không tự đổi chuyến.
+Tiêu chí: một phiếu hợp lệ mỗi poll theo chính sách; poll đóng từ chối thay đổi; Người tổ chức xác nhận lựa chọn cuối.
 
-## Notifications
-In-app MVP for invitations, poll close, itinerary changes, contribution due and reminders. Phase 2 push/email where user consent and provider support exist.
-AC: preferences respected; duplicate events deduplicated; notification deep link checks access; no sensitive financial details in lock-screen preview by default.
+## Thông báo
+MVP: thông báo trong ứng dụng cho lời mời, đóng poll, thay đổi lịch trình, hạn góp và nhắc lịch. Giai đoạn 2: push/email khi có sự đồng ý và provider hỗ trợ.
+Tiêu chí: tôn trọng tùy chọn; loại sự kiện trùng; deep link kiểm tra quyền; mặc định không hiển thị chi tiết tài chính nhạy cảm trên màn hình khóa.
 
-## Offline trip
-Phase 2 read-first cache for itinerary, saved places, essential addresses and booking references. Show last-sync time and stale warning. Financial actions, booking and location updates require network.
-AC: offline content opens without network; cache obeys permissions and expiry; sync conflict is surfaced and resolved; logout removes protected local data according to policy.
+## Chuyến đi ngoại tuyến
+Giai đoạn 2 ưu tiên cache chỉ đọc lịch trình, địa điểm đã lưu, địa chỉ cần thiết và mã booking. Hiển thị thời điểm đồng bộ và cảnh báo dữ liệu cũ. Thao tác tài chính, booking và cập nhật vị trí cần mạng.
+Tiêu chí: nội dung cache mở được offline; cache tuân thủ quyền/hạn; xung đột sync được hiển thị và xử lý; logout xóa dữ liệu local được bảo vệ theo chính sách.
 
-## Travel journal
-Members add text/photo entries by trip/day; visibility is private/group/public only if policy supports. Media upload validates type/size and attribution.
-AC: only authorized members can read group journal; owner can delete own entry subject to retention/moderation rules; upload failures can retry safely.
+## Nhật ký du lịch
+Thành viên thêm bài/ảnh theo ngày chuyến; phạm vi riêng tư/nhóm/công khai chỉ khi chính sách hỗ trợ. Media kiểm tra loại/kích thước và ghi nguồn.
+Tiêu chí: chỉ thành viên có quyền đọc nhật ký nhóm; chủ bài xóa bài theo chính sách lưu giữ/kiểm duyệt; upload lỗi có thể thử lại an toàn.
 
-## Location sharing
-Opt-in, audience scoped and time limited. User can pause/stop at any time. Show sharing indicator and expiration.
-AC: no location sent before explicit consent; recipients are authorized members; expired/stopped share no longer updates; retention policy applied. No always-on background tracking by default.
+## Chia sẻ vị trí
+Tự nguyện, giới hạn người xem và thời gian. Người dùng có thể tạm dừng/dừng bất kỳ lúc nào. Hiển thị trạng thái chia sẻ và thời hạn.
+Tiêu chí: không gửi vị trí trước khi đồng ý; người nhận là thành viên được phép; hết hạn/dừng thì không cập nhật; áp dụng chính sách lưu trữ. Mặc định không theo dõi nền liên tục.
 
-## Image-based place search
-User captures/uploads image; backend analyzes image and returns candidate place matches. Show confidence and why candidate may match; user confirms.
-AC: permission, file size/type, malware/content checks; upload secured; low confidence shows no-match/ask location; delete image according to retention policy.
+## Tìm địa điểm bằng ảnh
+Người dùng chụp/tải ảnh; backend phân tích và trả các địa điểm có thể khớp. Hiển thị độ tin cậy/lý do; người dùng xác nhận.
+Tiêu chí: kiểm tra quyền, loại/kích thước file, an toàn nội dung; upload bảo mật; độ tin cậy thấp thì báo không khớp/yêu cầu vị trí; xóa ảnh theo chính sách lưu trữ.
 
-## Stories
-- As member, I can vote on trip options.
-- As member, I can receive relevant reminders.
-- As traveler, I can view trip information offline.
-- As member, I can record memories with photos.
-- As member, I can share live location temporarily with my group.
-- As traveler, I can search for a place using a photo.
+## User Story
+- Thành viên bình chọn lựa chọn chuyến đi.
+- Thành viên nhận nhắc nhở liên quan.
+- Khách du lịch xem thông tin chuyến ngoại tuyến.
+- Thành viên ghi kỷ niệm bằng ảnh.
+- Thành viên chia sẻ vị trí trực tiếp tạm thời với nhóm.
+- Khách du lịch tìm địa điểm bằng ảnh.
