@@ -1,35 +1,35 @@
-# UC-07 – AI Trip Planning
+# UC-07 – Lập kế hoạch chuyến đi bằng AI
 
-- **Primary Actor:** User / Organizer
-- **Supporting Actor:** AI Agent
-- **Goal:** Receive an editable itinerary draft from constraints and preferences.
-- **Related:** FR-11, US-11
+- **Tác nhân chính:** Người dùng / Người tổ chức
+- **Tác nhân hỗ trợ:** Tác nhân AI
+- **Mục tiêu:** Nhận bản nháp lịch trình có thể chỉnh sửa dựa trên ràng buộc và sở thích.
+- **Liên quan:** FR-11, US-11
 
-## Preconditions
-- User is authenticated if trip context or saving requires it.
-- AI service is enabled and data access is permitted.
+## Điều kiện trước
+- Người dùng đã xác thực nếu cần ngữ cảnh chuyến hoặc lưu kết quả.
+- Dịch vụ AI được bật và được phép truy cập dữ liệu.
 
-## Trigger
-User requests AI planning.
+## Điểm kích hoạt
+Người dùng yêu cầu AI lập kế hoạch.
 
-## Main Success Scenario
-1. User enters destination, dates, group size, budget and preferences.
-2. System validates inputs and trip access.
-3. AI generates a draft with available source metadata and uncertainty.
-4. System displays draft and warnings.
-5. User reviews, edits, regenerates or rejects.
-6. User explicitly confirms save.
-7. System saves selected items to itinerary and prevents accidental duplicates.
+## Kịch bản thành công chính
+1. Người dùng nhập điểm đến, ngày đi, quy mô nhóm, ngân sách và sở thích.
+2. Hệ thống kiểm tra đầu vào và quyền truy cập chuyến.
+3. AI tạo bản nháp kèm nguồn dữ liệu sẵn có và mức độ không chắc chắn.
+4. Hệ thống hiển thị bản nháp và cảnh báo.
+5. Người dùng xem, chỉnh sửa, tạo lại hoặc từ chối.
+6. Người dùng xác nhận lưu một cách rõ ràng.
+7. Hệ thống lưu các mục đã chọn vào lịch trình và ngăn tạo trùng ngoài ý muốn.
 
-## Alternate / Exception Flows
-- A1: Invalid/incomplete input → ask for missing details.
-- A2: Timeout/quota/service error → show failure and manual planning option.
-- A3: Unsupported or unverified suggestion → label uncertainty; user can remove it.
-- A4: Save denied/conflict → do not claim saved; allow review/retry.
+## Luồng thay thế / ngoại lệ
+- A1: Đầu vào sai/thiếu → yêu cầu bổ sung thông tin.
+- A2: Hết thời gian chờ/hạn mức/lỗi dịch vụ → hiển thị lỗi và cho phép lập kế hoạch thủ công.
+- A3: Gợi ý không hỗ trợ hoặc chưa xác minh → đánh dấu không chắc chắn; người dùng có thể loại bỏ.
+- A4: Lưu bị từ chối/xung đột → không khẳng định đã lưu; cho phép rà soát/thử lại.
 
-## Postconditions
-- Success: user-approved draft saved.
-- Failure/reject: no unapproved AI content is written to trip.
+## Điều kiện sau
+- Thành công: bản nháp được người dùng duyệt đã lưu.
+- Thất bại/từ chối: không ghi nội dung AI chưa được chấp thuận vào chuyến.
 
-## Guardrails
-AI must not autonomously book, pay, share sensitive data or modify a trip without user confirmation.
+## Nguyên tắc an toàn
+AI không được tự đặt chỗ, thanh toán, chia sẻ dữ liệu nhạy cảm hoặc sửa chuyến đi khi chưa có xác nhận của người dùng.
