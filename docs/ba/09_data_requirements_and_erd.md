@@ -1,9 +1,9 @@
-# Data Requirements & Conceptual ERD
+# Yêu cầu dữ liệu và ERD khái niệm
 
-> Conceptual model only; not a production schema/migration. Tech Lead must review normalization, RLS, indexes, retention and provider contracts.
+> Chỉ là mô hình khái niệm; không phải schema/migration production. Tech Lead cần rà soát chuẩn hóa, RLS, index, lưu giữ dữ liệu và hợp đồng nhà cung cấp.
 
-## Core entities
-| Entity | Key fields / purpose |
+## Thực thể cốt lõi
+| Thực thể | Trường chính / mục đích |
 |---|---|
 | profiles | id, display_name, avatar_url, preferences |
 | trips | id, owner_id, title, destination, start_date, end_date, budget_amount, currency, status |
@@ -39,17 +39,17 @@
 | admin_audit_logs | id, admin_id, action, target_type, target_id, before_json, after_json, created_at |
 | provider_configs | id, provider, capability, enabled, secret_reference, config_json |
 
-## Relationship overview
+## Tổng quan quan hệ
 - profiles 1:N trips (owner); trips 1:N members/days/polls/journals.
 - itinerary_days 1:N itinerary_items; places 1:N itinerary_items/favorites.
-- polls 1:N options/votes; unique vote constraints follow poll selection policy.
-- trips 1:0..1 active fund; fund 1:N obligations/contributions/expenses/ledger entries.
-- expenses 1:N expense_shares; payment_transactions may link contribution or booking.
-- accommodation_offers 1:N bookings; bookings 1:N payment/refund records where provider model supports.
-- trips 1:N location_shares; shares 1:N expiring location_points.
-- user/admin actions produce notification/audit records.
+- polls 1:N options/votes; ràng buộc phiếu duy nhất theo chính sách bình chọn.
+- trips 1:0..1 quỹ đang hoạt động; quỹ 1:N nghĩa vụ/đóng góp/chi phí/bút toán.
+- expenses 1:N expense_shares; payment_transactions có thể liên kết đóng góp hoặc booking.
+- accommodation_offers 1:N bookings; bookings 1:N payment/refund nếu mô hình nhà cung cấp hỗ trợ.
+- trips 1:N location_shares; shares 1:N location_points có thời hạn.
+- Thao tác người dùng/Admin tạo bản ghi notification/audit.
 
-## ERD – Mermaid (simplified)
+## ERD Mermaid – giản lược
 ```mermaid
 erDiagram
  PROFILES ||--o{ TRIPS : owns
@@ -72,14 +72,14 @@ erDiagram
  TRIPS ||--o{ LOCATION_SHARES : shares
 ```
 
-## Data/security rules
-- Use UUID/primary keys; unique provider+provider object IDs; unique provider event ID for idempotency.
-- Store money as integer minor units or fixed decimal with currency; never float.
-- Store timestamps UTC; render in trip/user timezone.
-- RLS by trip membership and role; admin access separate and audited.
-- Secrets live server-side/secret manager; never in Flutter.
-- Location points and uploaded images require retention/deletion policy.
-- Do not store raw card data. Provider payloads minimize PII and redact secrets.
-- Booking/payment/ledger records require immutable history and reconciliation.
-- Provider terms/license govern media and cached content.
-- Confirm data retention, privacy, child data and cross-border processing with PO/legal.
+## Quy tắc dữ liệu/bảo mật
+- Dùng UUID/khóa chính; unique provider+object ID; unique provider event ID để chống ghi trùng.
+- Tiền lưu bằng đơn vị nguyên nhỏ nhất hoặc decimal cố định kèm tiền tệ; không dùng float.
+- Timestamp lưu UTC; hiển thị theo múi giờ chuyến/người dùng.
+- RLS theo thành viên/vai trò chuyến; quyền Admin tách riêng và có kiểm toán.
+- Secret ở server/secret manager; không đặt trong Flutter.
+- Điểm vị trí và ảnh tải lên cần chính sách lưu giữ/xóa.
+- Không lưu dữ liệu thẻ thô. Payload nhà cung cấp giảm PII và che secret.
+- Booking/payment/ledger cần lịch sử bất biến và đối soát.
+- Điều khoản/giấy phép nhà cung cấp chi phối media và nội dung cache.
+- PO/pháp lý xác nhận lưu giữ dữ liệu, quyền riêng tư, dữ liệu trẻ em và xử lý xuyên biên giới.
