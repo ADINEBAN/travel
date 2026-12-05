@@ -1,34 +1,34 @@
-# UC-10 – Settlement
+# UC-10 – Quyết toán
 
-- **Primary Actor:** Organizer; Member reviews permitted summary
-- **Goal:** Review net balances and close trip finance transparently
-- **Status:** Proposed; policy TBD
-- **Related:** FR-14, FR-15, US-14
+- **Tác nhân chính:** Người tổ chức; Thành viên xem tổng quan được phép
+- **Mục tiêu:** Rà soát số dư ròng và kết thúc tài chính chuyến đi minh bạch
+- **Trạng thái:** Đề xuất; chính sách TBD
+- **Liên quan:** FR-14, FR-15, US-14
 
-## Preconditions
-Ledger exists; transaction states and allocations are available; actor has access.
+## Điều kiện trước
+Sổ giao dịch tồn tại; trạng thái và phần phân bổ đã có; tác nhân có quyền truy cập.
 
-## Trigger
-Organizer selects Prepare Settlement.
+## Điểm kích hoạt
+Người tổ chức chọn Chuẩn bị quyết toán.
 
-## Main Success Scenario
-1. System retrieves confirmed contributions, expenses, allocations and adjustments.
-2. System checks completeness and consistency.
-3. System calculates paid amounts, allocated shares and net balances.
-4. System displays settlement draft and separates pending items.
-5. Organizer and permitted members review.
-6. If approved policy exists, authorized refunds/collections/adjustments are recorded with evidence.
-7. Organizer marks finance review complete or closes fund.
+## Kịch bản thành công chính
+1. Hệ thống lấy các khoản đóng góp, chi phí, phân bổ và điều chỉnh đã xác nhận.
+2. Hệ thống kiểm tra tính đầy đủ và nhất quán.
+3. Hệ thống tính số tiền đã trả, phần chịu chi và số dư ròng.
+4. Hệ thống hiển thị bản nháp quyết toán và tách các khoản đang chờ.
+5. Người tổ chức và thành viên được phép rà soát.
+6. Nếu có chính sách được duyệt, khoản hoàn/thu/điều chỉnh được ghi cùng bằng chứng.
+7. Người tổ chức đánh dấu hoàn tất rà soát tài chính hoặc đóng quỹ.
 
-## Alternate / Exception Flows
-- Missing record or split mismatch → return to correction.
-- Pending transaction → exclude from confirmed totals and flag.
-- No approved surplus/deficit policy → show unresolved amount; no automatic refund/collection.
-- Unknown payment status → reconcile before retry.
-- Dispute → flag for review under policy.
+## Luồng thay thế / ngoại lệ
+- Thiếu bản ghi hoặc tổng chia sai → quay lại bước điều chỉnh.
+- Giao dịch đang chờ → loại khỏi tổng xác nhận và đánh dấu.
+- Chưa có chính sách dư/thiếu được duyệt → hiển thị khoản chưa giải quyết; không tự động hoàn/thu.
+- Trạng thái thanh toán chưa rõ → đối soát trước khi thử lại.
+- Có tranh chấp → đánh dấu để xử lý theo chính sách.
 
-## Postconditions
-Reviewed report and audit trail exist. Report alone is not proof that money moved.
+## Điều kiện sau
+Báo cáo đã rà soát và nhật ký kiểm toán được lưu. Bản báo cáo tự nó không chứng minh tiền đã chuyển.
 
-## Open Questions
-Refunds, surplus/deficit, payment channel, dispute process and rounding need PO approval.
+## Câu hỏi mở
+Hoàn tiền, dư/thiếu, kênh thanh toán, xử lý tranh chấp và làm tròn cần PO phê duyệt.
