@@ -1,31 +1,31 @@
-# UC-09 – Record Expense
+# UC-09 – Ghi nhận khoản chi
 
-- **Primary Actor:** Organizer
-- **Goal:** Record a trip expense and allocate it under approved split rules.
-- **Related:** FR-13, FR-14, US-13
+- **Tác nhân chính:** Người tổ chức
+- **Mục tiêu:** Ghi khoản chi chuyến đi và phân bổ theo quy tắc chia đã duyệt.
+- **Liên quan:** FR-13, FR-14, US-13
 
-## Preconditions
-- Organizer has trip finance permission.
-- Expense recording is enabled.
+## Điều kiện trước
+- Người tổ chức có quyền tài chính của chuyến.
+- Chức năng ghi khoản chi được bật.
 
-## Trigger
-Organizer selects Add Expense.
+## Điểm kích hoạt
+Người tổ chức chọn Thêm khoản chi.
 
-## Main Success Scenario
-1. Organizer enters amount, currency, date, category, payer, description and evidence if required.
-2. Organizer selects members/participants and split method.
-3. System validates amount, currency, permissions and allocation total.
-4. Organizer confirms.
-5. System posts expense to ledger with audit metadata.
-6. System recalculates permitted member balances and displays updated summary.
+## Kịch bản thành công chính
+1. Người tổ chức nhập số tiền, tiền tệ, ngày, loại chi, người trả, mô tả và bằng chứng nếu cần.
+2. Người tổ chức chọn thành viên/người tham gia và phương pháp chia.
+3. Hệ thống kiểm tra số tiền, tiền tệ, quyền và tổng phần phân bổ.
+4. Người tổ chức xác nhận.
+5. Hệ thống ghi khoản chi vào sổ cùng dữ liệu kiểm toán.
+6. Hệ thống tính lại số dư thành viên được phép xem và hiển thị tổng quan mới.
 
-## Alternate / Exception Flows
-- A1: Invalid or zero/negative amount → reject.
-- A2: Split total differs from expense → show mismatch and require correction.
-- A3: Duplicate submission → idempotency/duplicate detection.
-- A4: Edit after posting → approved adjustment/reversal workflow.
-- A5: Member participation or split rule not defined → stop and ask for policy/Organizer selection allowed by PO.
+## Luồng thay thế / ngoại lệ
+- A1: Số tiền không hợp lệ hoặc bằng 0/âm → từ chối.
+- A2: Tổng phần chia khác khoản chi → hiển thị sai lệch và yêu cầu sửa.
+- A3: Gửi trùng → dùng cơ chế chống trùng/phát hiện trùng.
+- A4: Sửa sau khi ghi → quy trình điều chỉnh/đảo giao dịch được duyệt.
+- A5: Chưa xác định thành viên tham gia hoặc quy tắc chia → dừng và yêu cầu chọn theo chính sách PO cho phép.
 
-## Postconditions
-- Success: expense and allocations are traceable.
-- Failure: ledger remains unchanged.
+## Điều kiện sau
+- Thành công: khoản chi và phân bổ có thể truy vết.
+- Thất bại: sổ quỹ không thay đổi.
