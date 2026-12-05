@@ -1,31 +1,31 @@
-# UC-06 – Group Voting
+# UC-06 – Bình chọn nhóm
 
-- **Primary Actor:** Member
-- **Supporting Actor:** Organizer
-- **Goal:** Help a group select proposed places/activities.
-- **Status:** Candidate; voting rules TBD
-- **Related:** FR-10, US-10
+- **Tác nhân chính:** Thành viên
+- **Tác nhân hỗ trợ:** Người tổ chức
+- **Mục tiêu:** Giúp nhóm lựa chọn địa điểm/hoạt động được đề xuất.
+- **Trạng thái:** Hạng mục dự kiến; quy tắc bình chọn TBD
+- **Liên quan:** FR-10, US-10
 
-## Preconditions
-- User is an active trip member.
-- Voting is enabled and a poll is open.
+## Điều kiện trước
+- Người dùng là thành viên đang hoạt động của chuyến.
+- Bình chọn được bật và cuộc bình chọn đang mở.
 
-## Trigger
-Member opens a poll and submits a vote.
+## Điểm kích hoạt
+Thành viên mở cuộc bình chọn và gửi phiếu.
 
-## Main Success Scenario
-1. System displays poll options, closing time and applicable rules.
-2. Member selects option(s).
-3. System validates membership, poll status and vote constraints.
-4. System records vote.
-5. System updates permitted results.
-6. Organizer reviews outcome and decides next planning action under product policy.
+## Kịch bản thành công chính
+1. Hệ thống hiển thị lựa chọn, thời gian kết thúc và quy tắc áp dụng.
+2. Thành viên chọn lựa chọn.
+3. Hệ thống kiểm tra tư cách thành viên, trạng thái cuộc bình chọn và giới hạn phiếu.
+4. Hệ thống ghi nhận phiếu.
+5. Hệ thống cập nhật kết quả được phép hiển thị.
+6. Người tổ chức xem kết quả và quyết định bước tiếp theo theo chính sách sản phẩm.
 
-## Alternate / Exception Flows
-- A1: Poll closed → reject vote and show final status.
-- A2: Duplicate/change vote → behavior depends on PO-approved policy.
-- A3: User not a member → deny access.
-- A4: Tie/no quorum → show result without inventing automatic winner.
+## Luồng thay thế / ngoại lệ
+- A1: Cuộc bình chọn đã đóng → từ chối phiếu và hiển thị trạng thái cuối.
+- A2: Phiếu trùng/đổi phiếu → hành vi phụ thuộc chính sách được PO duyệt.
+- A3: Người dùng không phải thành viên → từ chối truy cập.
+- A4: Hòa phiếu/không đủ số người tham gia → hiển thị kết quả, không tự đặt người thắng.
 
-## Open Questions
-Single/multiple choice, anonymous/public vote, change vote, deadline, tie and whether outcome auto-confirms itinerary require PO confirmation.
+## Câu hỏi mở
+Chọn một/nhiều đáp án, bình chọn ẩn/công khai, đổi phiếu, hạn chót, xử lý hòa và việc kết quả tự xác nhận lịch trình cần PO xác nhận.
