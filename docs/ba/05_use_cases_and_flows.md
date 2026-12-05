@@ -1,82 +1,82 @@
-# Use Cases & Business Flows
+# Use Case và luồng nghiệp vụ
 
-## Core MVP
-### UC-01 Create Trip
-Actor: authenticated user. Enter trip name, destination, dates, currency and optional budget; validate; create owner-linked trip.
+## MVP cốt lõi
+### UC-01 Tạo chuyến
+Tác nhân: người dùng đã xác thực. Nhập tên chuyến, điểm đến, ngày, tiền tệ và ngân sách tùy chọn; kiểm tra dữ liệu; tạo chuyến liên kết với chủ chuyến.
 
-### UC-02 Build Itinerary
-Actor: Owner/Editor. Select trip day; search/select place or add custom activity; set time/note; save and reorder. Reject out-of-trip date or unauthorized edit.
+### UC-02 Lập lịch trình
+Tác nhân: Owner/Editor. Chọn ngày chuyến; tìm/chọn địa điểm hoặc thêm hoạt động tùy chỉnh; đặt giờ/ghi chú; lưu và sắp xếp. Từ chối ngày ngoài chuyến hoặc chỉnh sửa trái quyền.
 
-### UC-03 Discover Place
-Actor: User. Search category/keyword/area; filter; inspect source/freshness, price/rating/hours where available; save favorite or add to trip.
+### UC-03 Khám phá địa điểm
+Tác nhân: Người dùng. Tìm danh mục/từ khóa/khu vực; lọc; xem nguồn/thời điểm cập nhật, giá/đánh giá/giờ mở khi có; lưu yêu thích hoặc thêm vào chuyến.
 
-### UC-04 Invite Member
-Actor: Organizer. Create invite via approved channel; recipient authenticates/accepts; membership and role become active. Revocation invalidates access.
+### UC-04 Mời thành viên
+Tác nhân: Người tổ chức. Tạo lời mời qua kênh được duyệt; người nhận xác thực/chấp nhận; tư cách thành viên và vai trò được kích hoạt. Thu hồi lời mời sẽ vô hiệu hóa quyền truy cập.
 
-### UC-05 Vote on Plan
-Actor: Organizer/Editor creates poll; members vote according to poll rule; poll closes; result shown; Organizer records final decision. One vote per eligible member unless multi-select explicitly enabled.
+### UC-05 Bình chọn kế hoạch
+Người tổ chức/Editor tạo bình chọn; thành viên bỏ phiếu theo quy tắc; bình chọn đóng; hiển thị kết quả; Người tổ chức ghi quyết định cuối. Mỗi thành viên đủ điều kiện một phiếu, trừ khi bật chọn nhiều đáp án rõ ràng.
 
-### UC-06 Create Group Fund
-Actor: Organizer. Set target contribution, currency, due date and eligible members; system creates obligations. Organizer records manual contributions with evidence/reference and status.
+### UC-06 Tạo quỹ nhóm
+Tác nhân: Người tổ chức. Đặt khoản góp mục tiêu, tiền tệ, hạn góp và thành viên đủ điều kiện; hệ thống tạo nghĩa vụ. Người tổ chức ghi nhận khoản góp thủ công kèm bằng chứng/mã tham chiếu và trạng thái.
 
-### UC-07 Record Expense & Split
-Actor: Organizer. Enter amount, category, payer, date, participants and split method; validate shares sum to total; update balances and audit log.
+### UC-07 Ghi khoản chi và chia
+Tác nhân: Người tổ chức. Nhập số tiền, loại chi, người trả, ngày, người tham gia và cách chia; kiểm tra tổng phần chia bằng tổng chi; cập nhật số dư và nhật ký.
 
-### UC-08 Settle Trip
-Actor: Organizer. Review confirmed contributions/expenses and member balances; generate settlement summary; mark settled only after review. Refund/remaining-fund policy requires PO decision.
+### UC-08 Quyết toán chuyến
+Tác nhân: Người tổ chức. Rà soát khoản góp/chi đã xác nhận và số dư thành viên; tạo báo cáo quyết toán; chỉ đánh dấu đã quyết toán sau khi rà soát. Chính sách hoàn tiền/số dư còn lại cần PO quyết định.
 
-### UC-09 Generate AI Itinerary
-Actor: User. Enter destination, dates, budget, preferences and constraints; AI returns draft with caveats/source metadata; user edits and confirms save. Failure/timeout must not create duplicate trip/items.
+### UC-09 Tạo lịch trình bằng AI
+Tác nhân: Người dùng. Nhập điểm đến, ngày, ngân sách, sở thích và ràng buộc; AI trả bản nháp kèm cảnh báo/nguồn; người dùng chỉnh sửa và xác nhận lưu. Lỗi/hết thời gian chờ không được tạo chuyến/mục trùng.
 
-### UC-10 Notifications
-System creates in-app notification for invitation, poll, schedule change, contribution due and itinerary reminders; user can manage preferences.
+### UC-10 Thông báo
+Hệ thống tạo thông báo trong ứng dụng cho lời mời, bình chọn, thay đổi lịch, hạn góp và nhắc lịch trình; người dùng có thể quản lý tùy chọn.
 
-## Phase 2
-### UC-11 Search Accommodation
-User enters destination, check-in/out, guests and filters; provider returns offers; UI shows source, currency, timestamp and terms.
+## Giai đoạn 2
+### UC-11 Tìm nơi lưu trú
+Người dùng nhập điểm đến, ngày nhận/trả phòng, số khách và bộ lọc; nhà cung cấp trả lựa chọn; giao diện hiển thị nguồn, tiền tệ, thời điểm và điều kiện.
 
-### UC-12 Book via External Provider
-User selects offer; app opens tracked provider deep link; app records referral/click when permitted. Booking confirmation may be unavailable unless provider sends callback.
+### UC-12 Đặt qua nhà cung cấp bên ngoài
+Người dùng chọn dịch vụ; ứng dụng mở deep link nhà cung cấp có theo dõi; ứng dụng ghi lượt giới thiệu/click khi được phép. Có thể không có xác nhận đặt chỗ nếu nhà cung cấp không gửi callback.
 
-### UC-13 In-app Booking
-User selects provider-supported offer; enters guest details; sees full price/cancellation terms; confirms; backend creates provider booking; persist provider reference/status; handle timeout/idempotency and reconciliation. Never claim confirmed if provider response is uncertain.
+### UC-13 Đặt trong ứng dụng
+Người dùng chọn lựa chọn được nhà cung cấp hỗ trợ; nhập thông tin khách; xem tổng giá/điều kiện hủy; xác nhận; backend tạo booking; lưu mã tham chiếu/trạng thái; xử lý timeout/chống trùng/đối soát. Không khẳng định đã xác nhận nếu phản hồi nhà cung cấp chưa rõ.
 
-### UC-14 QR Contribution
-Organizer creates contribution request; system generates provider-compatible QR/instruction; member pays externally; system reconciles webhook/statement or Organizer verifies manually; duplicate events are idempotent.
+### UC-14 Đóng góp qua QR
+Người tổ chức tạo yêu cầu đóng góp; hệ thống tạo QR/hướng dẫn tương thích nhà cung cấp; thành viên thanh toán bên ngoài; hệ thống đối soát webhook/sao kê hoặc người tổ chức xác minh thủ công; sự kiện trùng được xử lý idempotent.
 
-### UC-15 Offline Trip
-User downloads trip package; app shows cached itinerary/places/booking references offline; stale state is labeled; sync on reconnect with conflict handling.
+### UC-15 Chuyến đi ngoại tuyến
+Người dùng tải bộ dữ liệu chuyến; ứng dụng hiển thị lịch trình/địa điểm/mã đặt chỗ đã cache khi ngoại tuyến; đánh dấu dữ liệu cũ; đồng bộ khi có mạng và xử lý xung đột.
 
-### UC-16 Travel Journal
-Member adds notes/photos to trip day; permission and storage limits apply; share visibility follows trip role.
+### UC-16 Nhật ký du lịch
+Thành viên thêm ghi chú/ảnh theo ngày chuyến; áp dụng quyền và giới hạn lưu trữ; phạm vi chia sẻ theo vai trò chuyến.
 
-### UC-17 Location Sharing
-Member explicitly opts in, chooses audience/duration, shares; can pause/stop; expiration deletes or stops live updates according to retention policy.
+### UC-17 Chia sẻ vị trí
+Thành viên tự nguyện bật, chọn người xem/thời lượng, chia sẻ; có thể tạm dừng/dừng; hết hạn thì xóa hoặc ngừng cập nhật theo chính sách lưu trữ.
 
-### UC-18 Image Place Search
-User uploads/captures image; consent/permission and upload constraints checked; system returns possible matches with confidence; user confirms before saving.
+### UC-18 Tìm địa điểm bằng ảnh
+Người dùng tải/chụp ảnh; kiểm tra đồng ý/quyền và giới hạn tải; hệ thống trả kết quả có thể phù hợp kèm độ tin cậy; người dùng xác nhận trước khi lưu.
 
-### UC-19 Admin Operations
-Admin signs in with elevated role; views dashboard; manages users/content/provider configuration; sensitive actions require confirmation and audit log.
+### UC-19 Vận hành Admin
+Admin đăng nhập với vai trò nâng cao; xem bảng điều khiển; quản lý người dùng/nội dung/cấu hình nhà cung cấp; thao tác nhạy cảm cần xác nhận và nhật ký kiểm toán.
 
-## Exceptions / alternate flows
-- Provider unavailable, stale data, quota exceeded, network timeout.
-- Booking/payment response unknown: query provider status before retry; do not create duplicate.
-- Payment pending/failed/cancelled/refunded.
-- Poll closed or member not eligible.
-- Expense shares do not equal total.
-- Offline conflict between local and server changes.
-- User revokes location/image permissions.
-- Admin lacks permission or attempts prohibited action.
+## Ngoại lệ / luồng thay thế
+- Nhà cung cấp không khả dụng, dữ liệu cũ, vượt quota, timeout mạng.
+- Booking/thanh toán phản hồi chưa rõ: truy vấn trạng thái nhà cung cấp trước khi thử lại; không tạo trùng.
+- Thanh toán đang chờ/thất bại/hủy/hoàn.
+- Bình chọn đóng hoặc thành viên không đủ điều kiện.
+- Phần chia khoản chi không bằng tổng.
+- Xung đột thay đổi ngoại tuyến với server.
+- Người dùng thu hồi quyền vị trí/ảnh.
+- Admin không đủ quyền hoặc thực hiện thao tác bị cấm.
 
-## Permission proposal
-| Action | Organizer | Editor | Member | Viewer | Admin |
+## Đề xuất ma trận quyền
+| Thao tác | Organizer | Editor | Member | Viewer | Admin |
 |---|---|---|---|---|---|
-| View shared trip | Yes | Yes | Yes | Yes | Support access only with audit |
-| Edit itinerary | Yes | Yes | TBD | No | No routine edit |
-| Manage fund | Yes | No by default | No | No | Read/operational support, audited |
-| Vote | Yes | Yes | Yes | Policy TBD | No |
-| Share own location | Own consent | Own consent | Own consent | Own consent | No silent access |
-| Admin console | No | No | No | No | Role-scoped |
+| Xem chuyến chung | Có | Có | Có | Có | Chỉ hỗ trợ khi có nhật ký |
+| Sửa lịch trình | Có | Có | TBD | Không | Không sửa thường xuyên |
+| Quản lý quỹ | Có | Mặc định không | Không | Không | Đọc/hỗ trợ vận hành có kiểm toán |
+| Bình chọn | Có | Có | Có | TBD theo chính sách | Không |
+| Chia sẻ vị trí cá nhân | Theo đồng ý của chính người đó | Theo đồng ý của chính người đó | Theo đồng ý của chính người đó | Theo đồng ý của chính người đó | Không truy cập âm thầm |
+| Admin console | Không | Không | Không | Không | Theo vai trò giới hạn |
 
-Role matrix and member/child access remain PO decisions.
+Ma trận vai trò và quyền thành viên vẫn là quyết định của PO.
