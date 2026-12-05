@@ -1,34 +1,34 @@
-# UC-02 – Create Trip
+# UC-02 – Tạo chuyến đi
 
-- **Primary Actor:** Organizer
-- **Goal:** Create a shared trip workspace.
-- **Status:** Proposed; lifecycle policy TBD
-- **Related:** FR-03, FR-04, US-04, US-05
+- **Tác nhân chính:** Người tổ chức
+- **Mục tiêu:** Tạo không gian làm việc chung cho chuyến đi.
+- **Trạng thái:** Đề xuất; chính sách vòng đời chuyến chưa chốt
+- **Liên quan:** FR-03, FR-04, US-04, US-05
 
-## Preconditions
-- User is authenticated.
-- User has permission to create a trip.
+## Điều kiện trước
+- Người dùng đã xác thực.
+- Người dùng có quyền tạo chuyến đi.
 
-## Trigger
-User selects Create Trip.
+## Điểm kích hoạt
+Người dùng chọn Tạo chuyến đi.
 
-## Main Success Scenario
-1. System displays trip creation form.
-2. Organizer enters title, destination, start/end dates and optional planned budget.
-3. System validates required fields and date range.
-4. Organizer submits.
-5. System creates trip and assigns creator Organizer role.
-6. System opens trip workspace and confirms success.
+## Kịch bản thành công chính
+1. Hệ thống hiển thị biểu mẫu tạo chuyến.
+2. Người tổ chức nhập tiêu đề, điểm đến, ngày bắt đầu/kết thúc và ngân sách dự kiến tùy chọn.
+3. Hệ thống kiểm tra trường bắt buộc và khoảng ngày.
+4. Người tổ chức gửi biểu mẫu.
+5. Hệ thống tạo chuyến và gán vai trò Người tổ chức cho người tạo.
+6. Hệ thống mở không gian chuyến và xác nhận thành công.
 
-## Alternate / Exception Flows
-- A1: Missing/invalid fields → show errors and preserve safe form input.
-- A2: End date precedes start date → block submission.
-- A3: Request fails or times out → show failure; retry must not create duplicate trip.
-- A4: User lacks permission → reject and log as appropriate.
+## Luồng thay thế / ngoại lệ
+- A1: Thiếu/không hợp lệ → hiển thị lỗi và giữ lại dữ liệu biểu mẫu an toàn.
+- A2: Ngày kết thúc trước ngày bắt đầu → chặn gửi.
+- A3: Yêu cầu lỗi hoặc hết thời gian chờ → hiển thị thất bại; thử lại không tạo chuyến trùng.
+- A4: Người dùng không có quyền → từ chối và ghi log khi phù hợp.
 
-## Postconditions
-- Success: trip exists and creator has Organizer access.
-- Failure: no partial trip is visible as successfully created.
+## Điều kiện sau
+- Thành công: chuyến tồn tại và người tạo có quyền Người tổ chức.
+- Thất bại: không có chuyến một phần được hiển thị như đã tạo thành công.
 
-## Open Questions
-- Required fields, default privacy, currency, trip status, delete/archive and ownership transfer require PO decision.
+## Câu hỏi mở
+Trường bắt buộc, quyền riêng tư mặc định, tiền tệ, trạng thái chuyến, xóa/lưu trữ và chuyển quyền sở hữu cần PO quyết định.
