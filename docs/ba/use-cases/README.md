@@ -1,21 +1,21 @@
-# TravelGo – Use Case Catalog
+# TravelGo – Danh mục Use Case
 
-**Status:** Proposed BA baseline; refine and approve with PO/team.
+**Trạng thái:** Bộ tài liệu BA đề xuất; cần tinh chỉnh và phê duyệt cùng PO/nhóm.
 
-Each UC specification should include: ID/name, goal, primary/supporting actors, scope, trigger, preconditions, postconditions, main success scenario, alternate flows, exception flows, business rules, FR/User Story links, acceptance criteria and assumptions/open decisions.
+Mỗi đặc tả UC nên gồm: ID/tên, mục tiêu, tác nhân chính/hỗ trợ, phạm vi, điểm kích hoạt, điều kiện trước, điều kiện sau, kịch bản thành công chính, luồng thay thế, luồng ngoại lệ, quy tắc nghiệp vụ, liên kết FR/User Story, tiêu chí chấp nhận và giả định/quyết định còn bỏ ngỏ.
 
-| UC | Name | Primary Actor | Related Story |
+| UC | Tên | Tác nhân chính | Story liên quan |
 |---|---|---|---|
-| UC-01 | Register / Login | Guest/User | US-01, US-02 |
-| UC-02 | Create Trip | Organizer | US-04 |
-| UC-03 | Invite Members | Organizer | US-06 |
-| UC-04 | Manage Itinerary | Organizer/Editor | US-09 |
-| UC-05 | Discover Places | Guest/User | US-03 |
-| UC-06 | Group Voting | Member | US-10 |
-| UC-07 | AI Trip Planning | User | US-11 |
-| UC-08 | Manage Group Fund | Organizer | US-12, US-13 |
-| UC-09 | Record Expense | Organizer | US-13 |
-| UC-10 | Settlement | Organizer/Member | US-14 |
-| UC-11 | Book Service | User | US-15 |
+| UC-01 | Đăng ký / Đăng nhập | Khách/Người dùng | US-01, US-02 |
+| UC-02 | Tạo chuyến đi | Người tổ chức | US-04 |
+| UC-03 | Mời thành viên | Người tổ chức | US-06 |
+| UC-04 | Quản lý lịch trình | Người tổ chức/Người biên tập | US-09 |
+| UC-05 | Khám phá địa điểm | Khách/Người dùng | US-03 |
+| UC-06 | Bình chọn nhóm | Thành viên | US-10 |
+| UC-07 | Lập kế hoạch chuyến đi bằng AI | Người dùng | US-11 |
+| UC-08 | Quản lý quỹ nhóm | Người tổ chức | US-12, US-13 |
+| UC-09 | Ghi nhận khoản chi | Người tổ chức | US-13 |
+| UC-10 | Quyết toán | Người tổ chức/Thành viên | US-14 |
+| UC-11 | Đặt dịch vụ | Người dùng | US-15 |
 
-Individual UC files use the same template. If a detailed behavior is undecided, mark it TBD rather than inventing a rule.
+Các file UC riêng sử dụng cùng mẫu. Nếu hành vi chi tiết chưa được quyết định, ghi TBD thay vì tự tạo quy tắc.
