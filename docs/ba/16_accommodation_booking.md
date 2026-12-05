@@ -1,52 +1,52 @@
-# Accommodation & Booking Requirements
+# Yêu cầu lưu trú và đặt chỗ
 
-## User-selected direction
-Support **both** external-provider booking journeys and in-app booking where a provider API/contract actually supports it. This is a product direction, not confirmation that any OTA has granted access.
+## Định hướng do người dùng chọn
+Hỗ trợ **cả luồng đặt qua nhà cung cấp bên ngoài và đặt trong ứng dụng** khi API/hợp đồng nhà cung cấp thực sự hỗ trợ. Đây là định hướng sản phẩm, không xác nhận rằng OTA nào đã cấp quyền truy cập.
 
-## Search requirements
-Search by destination, check-in/out, guest/room count, budget, property type, amenities and supported rating filters. Validate check-out after check-in and guest constraints. Results show property, room/offer, total price, currency, taxes/fees where supplied, cancellation terms, provider and fetched_at/expiry.
+## Yêu cầu tìm kiếm
+Tìm theo điểm đến, ngày nhận/trả phòng, số khách/phòng, ngân sách, loại nơi ở, tiện ích và bộ lọc đánh giá được hỗ trợ. Kiểm tra ngày trả sau ngày nhận và giới hạn khách. Kết quả hiển thị nơi ở, phòng/lựa chọn, tổng giá, tiền tệ, thuế/phí nếu có, điều kiện hủy, nhà cung cấp và fetched_at/hạn hết hiệu lực.
 
-## Two booking paths
-### Path A – affiliate/deep link
-1. User selects offer.
-2. TravelGo shows provider, price timestamp and key terms.
-3. User proceeds to provider website/app.
-4. TravelGo records referral/click only if permitted.
-5. Booking confirmation is not assumed unless provider callback/attribution confirms it.
+## Hai luồng đặt chỗ
+### Luồng A – affiliate/deep link
+1. Người dùng chọn lựa chọn.
+2. TravelGo hiển thị nhà cung cấp, thời điểm giá và điều kiện chính.
+3. Người dùng chuyển sang website/ứng dụng nhà cung cấp.
+4. TravelGo ghi lượt giới thiệu/click nếu được phép.
+5. Không mặc định xác nhận booking nếu callback/ghi nhận từ nhà cung cấp không xác nhận.
 
-### Path B – in-app booking
-1. User selects a provider-supported offer.
-2. Backend revalidates availability/price.
-3. User enters guest details and reviews total/cancellation policy.
-4. User explicitly confirms booking.
-5. Backend creates provider booking using idempotency key.
-6. Store provider reference and status; handle payment according to provider model.
-7. Query/reconcile status on timeout or webhook.
-8. Show confirmed only after authoritative provider confirmation.
+### Luồng B – đặt trong ứng dụng
+1. Người dùng chọn lựa chọn được nhà cung cấp hỗ trợ.
+2. Backend xác minh lại tình trạng còn chỗ/giá.
+3. Người dùng nhập thông tin khách và xem tổng tiền/chính sách hủy.
+4. Người dùng xác nhận đặt chỗ rõ ràng.
+5. Backend tạo booking với idempotency key.
+6. Lưu mã tham chiếu và trạng thái nhà cung cấp; xử lý thanh toán theo mô hình provider.
+7. Truy vấn/đối soát trạng thái khi timeout hoặc webhook.
+8. Chỉ hiển thị đã xác nhận khi nhà cung cấp xác nhận có thẩm quyền.
 
-## Stories
-- As traveler, I can search accommodation for dates and guest count.
-- As traveler, I can compare offers and cancellation conditions.
-- As traveler, I can continue to external provider to complete booking.
-- As traveler, I can complete an in-app booking when supported by the provider.
-- As Organizer, I can attach confirmed booking details to the trip.
-- As traveler, I can view booking reference, status and cancellation terms.
+## User Story
+- Với tư cách khách du lịch, tôi có thể tìm nơi ở theo ngày và số khách.
+- Với tư cách khách du lịch, tôi có thể so sánh lựa chọn và điều kiện hủy.
+- Với tư cách khách du lịch, tôi có thể chuyển sang nhà cung cấp bên ngoài để hoàn tất đặt chỗ.
+- Với tư cách khách du lịch, tôi có thể đặt trong ứng dụng nếu provider hỗ trợ.
+- Với tư cách Người tổ chức, tôi có thể gắn thông tin booking đã xác nhận vào chuyến.
+- Với tư cách khách du lịch, tôi có thể xem mã đặt chỗ, trạng thái và điều kiện hủy.
 
-## Acceptance criteria
-- Date/guest validation before search.
-- Every offer includes provider and freshness metadata.
-- Total price and cancellation terms shown when returned; unknown items explicitly labeled.
-- Click-out is labeled external; no false booking confirmation.
-- In-app booking requires provider capability and server-side confirmation.
-- Timeout/unknown status is reconciled before retry; duplicate bookings prevented.
-- Cancellation/refund status follows provider response and is auditable.
+## Tiêu chí chấp nhận
+- Kiểm tra ngày/số khách trước khi tìm kiếm.
+- Mỗi lựa chọn có provider và metadata độ mới.
+- Hiển thị tổng giá/điều kiện hủy khi được trả; trường chưa rõ ghi rõ.
+- Click-out được ghi là bên ngoài; không xác nhận booking giả.
+- Booking trong app cần năng lực provider và xác nhận phía server.
+- Timeout/trạng thái chưa rõ được đối soát trước khi thử lại; ngăn booking trùng.
+- Trạng thái hủy/hoàn theo phản hồi provider và có thể kiểm toán.
 
-## Business rules / exclusions
-- Inventory, rates and availability are not guaranteed until provider confirmation.
-- TravelGo must not invent offers or represent cached offer as live.
-- Cancellation windows, fees, taxes and guest policies are provider-specific.
-- No manual admin editing of confirmed provider booking state; use reconciliation/support workflow.
-- Booking provider, affiliate terms, commission, coverage, support and legal obligations require PO/legal/Tech Lead decision.
+## Quy tắc nghiệp vụ / loại trừ
+- Tồn kho, giá và tình trạng còn chỗ không được bảo đảm cho tới khi provider xác nhận.
+- TravelGo không bịa lựa chọn hoặc coi dữ liệu cache là trực tiếp.
+- Cửa sổ hủy, phí, thuế và chính sách khách tùy provider.
+- Admin không sửa thủ công trạng thái booking đã xác nhận; dùng quy trình đối soát/hỗ trợ.
+- Provider booking, điều khoản affiliate, hoa hồng, độ phủ, hỗ trợ và nghĩa vụ pháp lý cần PO/pháp lý/Tech Lead quyết định.
 
-## Open questions
-Which provider(s)? Which market/property coverage? Is payment collected by OTA or TravelGo merchant account? Who handles customer support, cancellation, refund, invoice/tax and disputes?
+## Câu hỏi mở
+Nhà cung cấp nào? Độ phủ thị trường/nơi ở? OTA thu tiền hay TravelGo dùng merchant account? Ai xử lý hỗ trợ khách hàng, hủy, hoàn, hóa đơn/thuế và tranh chấp?
