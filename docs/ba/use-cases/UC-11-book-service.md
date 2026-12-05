@@ -1,37 +1,37 @@
-# UC-11 – Book Service
+# UC-11 – Đặt dịch vụ
 
-- **Primary Actor:** User
-- **Supporting Actor:** External Booking Provider
-- **Goal:** Continue booking a selected service with a provider
-- **Status:** External link proposed; in-app booking depends on integration
-- **Related:** FR-16, FR-17, US-15
+- **Tác nhân chính:** Người dùng
+- **Tác nhân hỗ trợ:** Nhà cung cấp dịch vụ đặt chỗ bên ngoài
+- **Mục tiêu:** Tiếp tục đặt dịch vụ đã chọn với nhà cung cấp
+- **Trạng thái:** Đề xuất liên kết ngoài; đặt trong ứng dụng phụ thuộc tích hợp
+- **Liên quan:** FR-16, FR-17, US-15
 
-## Preconditions
-User selected a service and relevant dates/details; provider option exists.
+## Điều kiện trước
+Người dùng đã chọn dịch vụ và ngày/thông tin liên quan; có lựa chọn nhà cung cấp.
 
-## Trigger
-User selects Book / Continue to Provider.
+## Điểm kích hoạt
+Người dùng chọn Đặt / Tiếp tục với nhà cung cấp.
 
-## Main Success Scenario – External
-1. System displays provider and offer details, price timestamp and terms where available.
-2. User selects offer.
-3. TravelGo opens provider website/app.
-4. User completes booking with provider.
-5. TravelGo stores status only if reliable confirmation is received or user records an explicitly unverified note.
+## Kịch bản thành công chính – Bên ngoài
+1. Hệ thống hiển thị nhà cung cấp và thông tin dịch vụ, thời điểm giá và điều kiện khi có.
+2. Người dùng chọn dịch vụ.
+3. TravelGo mở website/ứng dụng nhà cung cấp.
+4. Người dùng hoàn tất đặt chỗ với nhà cung cấp.
+5. TravelGo chỉ lưu trạng thái nếu nhận được xác nhận đáng tin cậy hoặc người dùng ghi chú rõ là chưa xác minh.
 
-## Conditional In-app Scenario
-1. Backend revalidates availability and price.
-2. System shows guest details, total, cancellation terms and payment responsibility.
-3. User explicitly confirms.
-4. System submits booking with idempotency protection.
-5. System reconciles provider response.
-6. Confirmed status is saved; pending/unknown is labeled and reconciled before retry.
+## Kịch bản trong ứng dụng – Có điều kiện
+1. Backend xác minh lại tình trạng còn chỗ và giá.
+2. Hệ thống hiển thị thông tin khách, tổng tiền, điều kiện hủy và trách nhiệm thanh toán.
+3. Người dùng xác nhận rõ ràng.
+4. Hệ thống gửi yêu cầu đặt chỗ có cơ chế chống trùng.
+5. Hệ thống đối soát phản hồi của nhà cung cấp.
+6. Lưu trạng thái đã xác nhận; trạng thái chờ/chưa rõ được gắn nhãn và đối soát trước khi thử lại.
 
-## Alternate / Exception Flows
-- Offer expired or price changed → refresh and ask user to review.
-- Provider unavailable → show error; never claim booked.
-- Pending/unknown response → do not retry blindly.
-- Payment/booking failed → show accurate status and provider support path.
+## Luồng thay thế / ngoại lệ
+- Dịch vụ hết hạn hoặc giá thay đổi → làm mới và yêu cầu người dùng rà soát.
+- Nhà cung cấp không khả dụng → hiển thị lỗi; không khẳng định đã đặt.
+- Phản hồi đang chờ/chưa rõ → không thử lại mù quáng.
+- Thanh toán/đặt chỗ thất bại → hiển thị đúng trạng thái và kênh hỗ trợ nhà cung cấp.
 
-## Open Questions
-Provider/API contract, payment collection, cancellation/refund, support responsibility and status synchronization require PO/Tech Lead confirmation.
+## Câu hỏi mở
+Hợp đồng/API nhà cung cấp, thu tiền, hủy/hoàn, trách nhiệm hỗ trợ và đồng bộ trạng thái cần PO/Tech Lead xác nhận.
