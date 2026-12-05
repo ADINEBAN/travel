@@ -1,36 +1,36 @@
-# TravelGo – User Stories
+# TravelGo – User Story (Câu chuyện người dùng)
 
-**Status:** Proposed backlog seed; PO prioritization and research validation required.
+**Trạng thái:** Dữ liệu khởi tạo backlog ở mức đề xuất; cần PO ưu tiên và kiểm chứng qua nghiên cứu.
 
-Format: As a [role], I want [capability], so that [value].
+Cấu trúc: Với tư cách [vai trò], tôi muốn [khả năng], để [giá trị].
 
-| ID | Epic | User Story | Priority | Related FR |
+| ID | Epic | User Story | Ưu tiên | FR liên quan |
 |---|---|---|---|---|
-| US-01 | Account | As a Guest, I want to register so that I can use personal and group features. | High | FR-01 |
-| US-02 | Account | As a User, I want to sign in so that I can access my trips. | High | FR-01 |
-| US-03 | Discovery | As a User, I want to search places so that I can discover trip options. | High | FR-02, FR-09 |
-| US-04 | Trip | As an Organizer, I want to create a trip so that I can start planning. | High | FR-03 |
-| US-05 | Trip | As an Organizer, I want to edit trip details so that the plan reflects current decisions. | High | FR-04 |
-| US-06 | Collaboration | As an Organizer, I want to invite members so that the group can plan together. | High | FR-05 |
-| US-07 | Collaboration | As an Invitee, I want to accept a valid invitation so that I can access the shared trip. | High | FR-06 |
-| US-08 | Itinerary | As an authorized member, I want to view the itinerary so that I know the current plan. | High | FR-07 |
-| US-09 | Itinerary | As an Organizer/Editor, I want to add and reorder itinerary items so that I can organize each day. | High | FR-08 |
-| US-10 | Collaboration | As a Member, I want to suggest and vote on places so that the group can make choices together. | Medium | FR-10 |
-| US-11 | AI | As a User, I want AI to draft itinerary ideas so that I can reduce planning effort. | Medium | FR-11 |
-| US-12 | Finance | As an Organizer, I want to set a budget and fund rules so that the group can understand planned costs. | Medium | FR-12 |
-| US-13 | Finance | As an Organizer, I want to record contributions and expenses so that the fund ledger stays up to date. | Medium | FR-13 |
-| US-14 | Finance | As a Member, I want to view my permitted balance and settlement summary so that I understand my obligations. | Medium | FR-15 |
-| US-15 | Booking | As a User, I want to open a booking provider for a selected service so that I can continue reservation externally. | Candidate | FR-16 |
-| US-16 | Journal | As a Member, I want to save trip memories so that I can revisit and share the experience. | Low | FR-18 |
+| US-01 | Tài khoản | Với tư cách Khách, tôi muốn đăng ký để sử dụng các tính năng cá nhân và nhóm. | Cao | FR-01 |
+| US-02 | Tài khoản | Với tư cách Người dùng, tôi muốn đăng nhập để truy cập các chuyến đi của mình. | Cao | FR-01 |
+| US-03 | Khám phá | Với tư cách Người dùng, tôi muốn tìm kiếm địa điểm để khám phá lựa chọn cho chuyến đi. | Cao | FR-02, FR-09 |
+| US-04 | Chuyến đi | Với tư cách Người tổ chức, tôi muốn tạo chuyến đi để bắt đầu lên kế hoạch. | Cao | FR-03 |
+| US-05 | Chuyến đi | Với tư cách Người tổ chức, tôi muốn chỉnh sửa thông tin chuyến để kế hoạch phản ánh quyết định mới nhất. | Cao | FR-04 |
+| US-06 | Cộng tác | Với tư cách Người tổ chức, tôi muốn mời thành viên để cả nhóm cùng lên kế hoạch. | Cao | FR-05 |
+| US-07 | Cộng tác | Với tư cách Người được mời, tôi muốn chấp nhận lời mời hợp lệ để truy cập chuyến đi dùng chung. | Cao | FR-06 |
+| US-08 | Lịch trình | Với tư cách thành viên được cấp quyền, tôi muốn xem lịch trình để nắm kế hoạch hiện tại. | Cao | FR-07 |
+| US-09 | Lịch trình | Với tư cách Người tổ chức/Người biên tập, tôi muốn thêm và sắp xếp lại các mục lịch trình để tổ chức từng ngày. | Cao | FR-08 |
+| US-10 | Cộng tác | Với tư cách Thành viên, tôi muốn đề xuất và bình chọn địa điểm để nhóm cùng lựa chọn. | Trung bình | FR-10 |
+| US-11 | AI | Với tư cách Người dùng, tôi muốn AI tạo bản nháp ý tưởng lịch trình để giảm công sức lên kế hoạch. | Trung bình | FR-11 |
+| US-12 | Tài chính | Với tư cách Người tổ chức, tôi muốn đặt ngân sách và quy tắc quỹ để nhóm hiểu chi phí dự kiến. | Trung bình | FR-12 |
+| US-13 | Tài chính | Với tư cách Người tổ chức, tôi muốn ghi nhận khoản đóng góp và chi phí để sổ quỹ được cập nhật. | Trung bình | FR-13 |
+| US-14 | Tài chính | Với tư cách Thành viên, tôi muốn xem số dư và tổng kết quyết toán được phép xem để hiểu nghĩa vụ của mình. | Trung bình | FR-15 |
+| US-15 | Đặt chỗ | Với tư cách Người dùng, tôi muốn mở nhà cung cấp đặt chỗ cho dịch vụ đã chọn để tiếp tục đặt bên ngoài ứng dụng. | Đề xuất | FR-16 |
+| US-16 | Nhật ký | Với tư cách Thành viên, tôi muốn lưu kỷ niệm chuyến đi để xem lại và chia sẻ trải nghiệm. | Thấp | FR-18 |
 
-## Acceptance Criteria starter – US-04 Create Trip
-- AC-04.1: Given an authenticated Organizer, when required trip fields are valid and submitted, then a trip is created and the user is assigned Organizer role.
-- AC-04.2: If a required field is missing or invalid, the system explains the validation error and does not create the trip.
-- AC-04.3: The created trip is visible only to users with permitted access.
-- AC-04.4: A failed request must not create duplicate trips on retry.
+## Bộ tiêu chí chấp nhận khởi đầu – US-04 Tạo chuyến đi
+- AC-04.1: Với một Người tổ chức đã xác thực, khi các trường bắt buộc hợp lệ và được gửi, hệ thống tạo chuyến đi và gán vai trò Người tổ chức cho người đó.
+- AC-04.2: Nếu thiếu trường bắt buộc hoặc dữ liệu không hợp lệ, hệ thống giải thích lỗi kiểm tra và không tạo chuyến.
+- AC-04.3: Chuyến vừa tạo chỉ hiển thị với người dùng có quyền truy cập được phép.
+- AC-04.4: Yêu cầu thất bại không được tạo chuyến trùng khi thử lại.
 
-## Notes
-- User Stories are not final until refined and accepted by PO/team.
-- Split large stories; keep them independently testable and valuable.
-- Link each story to Use Case, FR, Business Rule and AC in traceability matrix.
-- Do not present proto-persona or unvalidated assumptions as interview findings.
+## Ghi chú
+- User Story chưa phải bản cuối cho tới khi được PO/nhóm tinh chỉnh và chấp nhận.
+- Tách Story lớn; giữ từng Story có thể kiểm thử độc lập và mang lại giá trị.
+- Liên kết mỗi Story với Use Case, FR, Business Rule và AC trong ma trận truy vết.
+- Không trình bày proto-persona hoặc giả định chưa kiểm chứng như kết quả phỏng vấn.
