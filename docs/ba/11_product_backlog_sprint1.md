@@ -1,48 +1,49 @@
-# Product Backlog & Delivery Roadmap
+# Product Backlog và lộ trình bàn giao
 
-> Priorities and phases are proposals. PO owns ordering; Developers estimate and select Sprint scope after refinement/capacity.
+> Ưu tiên/giai đoạn là đề xuất. PO chịu trách nhiệm sắp xếp; Developers ước lượng và chọn phạm vi Sprint sau refinement/năng lực.
 
-## Epics
-EPIC-01 Identity & Profile; EPIC-02 Trip; EPIC-03 Itinerary; EPIC-04 Discovery; EPIC-05 Collaboration/Voting; EPIC-06 Budget/Fund/Split; EPIC-07 AI; EPIC-08 Booking; EPIC-09 Payment; EPIC-10 Admin Web; EPIC-11 Notification; EPIC-12 Offline; EPIC-13 Journal; EPIC-14 Location; EPIC-15 Image Search; EPIC-16 Security/Quality.
+## Epic
+EPIC-01 Danh tính & Hồ sơ; EPIC-02 Chuyến đi; EPIC-03 Lịch trình; EPIC-04 Khám phá; EPIC-05 Cộng tác/Bình chọn; EPIC-06 Ngân sách/Quỹ/Chia; EPIC-07 AI; EPIC-08 Đặt chỗ; EPIC-09 Thanh toán; EPIC-10 Admin Web; EPIC-11 Thông báo; EPIC-12 Ngoại tuyến; EPIC-13 Nhật ký; EPIC-14 Vị trí; EPIC-15 Tìm ảnh; EPIC-16 Bảo mật/Chất lượng.
 
-## MVP candidate backlog
-| ID | User Story | Priority | Dependency |
+## Backlog ứng viên MVP
+| ID | User Story | Ưu tiên | Phụ thuộc |
 |---|---|---|---|
-| US-01 | As a user, I can sign in to manage trips | Must | Auth |
-| US-02 | As Organizer, I can create/edit a trip | Must | schema/RLS |
-| US-03 | As Organizer, I can invite members and assign baseline roles | Must | membership |
-| US-04 | As member, I can view shared trip within permission | Must | RLS |
-| US-05 | As user, I can search places/food/entertainment | Must | places provider |
-| US-06 | As user, I can inspect source/freshness and save a place | Should | provider |
-| US-07 | As Organizer, I can create day-by-day itinerary | Must | trip |
-| US-08 | As member, I can vote on proposed places/plan | Should | poll |
-| US-09 | As Organizer, I can set trip budget and fund target | Should | fund |
-| US-10 | As Organizer, I can record contributions and expenses manually | Should | ledger |
-| US-11 | As member, I can see my contribution/expense status | Should | membership |
-| US-12 | As Organizer, I can split shared expense and view balances | Should | split rules |
-| US-13 | As user, I can generate/edit an AI itinerary draft | Should | AI provider |
-| US-14 | As user, I receive in-app trip/fund notifications | Should | notification |
-| US-15 | As user, I can view map pins for trip places | Should | maps |
+| US-01 | Người dùng đăng nhập để quản lý chuyến | Bắt buộc | Auth |
+| US-02 | Organizer tạo/sửa chuyến | Bắt buộc | Schema/RLS |
+| US-03 | Organizer mời thành viên và gán vai trò cơ bản | Bắt buộc | Membership |
+| US-04 | Thành viên xem chuyến chung theo quyền | Bắt buộc | RLS |
+| US-05 | Người dùng tìm địa điểm/ăn uống/giải trí | Bắt buộc | Provider địa điểm |
+| US-06 | Người dùng xem nguồn/độ mới và lưu địa điểm | Nên có | Provider |
+| US-07 | Organizer lập lịch trình theo ngày | Bắt buộc | Trip |
+| US-08 | Thành viên bình chọn địa điểm/kế hoạch | Nên có | Poll |
+| US-09 | Organizer đặt ngân sách và mục tiêu quỹ | Nên có | Fund |
+| US-10 | Organizer ghi góp/chi thủ công | Nên có | Ledger |
+| US-11 | Thành viên xem trạng thái góp/chi cá nhân | Nên có | Membership |
+| US-12 | Organizer chia khoản chi và xem số dư | Nên có | Quy tắc chia |
+| US-13 | Người dùng tạo/chỉnh sửa bản nháp lịch trình AI | Nên có | Provider AI |
+| US-14 | Người dùng nhận thông báo trong app về chuyến/quỹ | Nên có | Notification |
+| US-15 | Người dùng xem vị trí địa điểm trên bản đồ | Nên có | Maps |
 
-## Phase 2 backlog
-US-21 Search accommodation and compare offers; US-22 click out to affiliate provider; US-23 book in-app when provider contract/API permits; US-24 manage booking status/cancellation; US-25 create QR contribution instructions; US-26 reconcile transfer/payment; US-27 Admin Web dashboard and user/role/content/provider operations; US-28 download offline trip; US-29 journal with media; US-30 opt-in time-bounded location sharing; US-31 image-based place search; US-32 push/email notifications.
+## Backlog Giai đoạn 2
+US-21 Tìm nơi lưu trú và so sánh lựa chọn; US-22 chuyển sang nhà cung cấp affiliate; US-23 đặt trong app khi API/hợp đồng cho phép; US-24 quản lý trạng thái/hủy đặt chỗ; US-25 tạo hướng dẫn đóng góp QR; US-26 đối soát chuyển khoản/thanh toán; US-27 Admin Web dashboard và vận hành người dùng/vai trò/nội dung/provider; US-28 tải chuyến ngoại tuyến; US-29 nhật ký kèm media; US-30 chia sẻ vị trí tự nguyện có thời hạn; US-31 tìm địa điểm bằng ảnh; US-32 thông báo push/email.
 
-## Phase 3 backlog
-US-41 Multi-provider payment gateway and refund automation; US-42 advanced AI travel assistant; US-43 route and budget optimization; US-44 transport search/booking integrations; US-45 reviews/community with moderation; US-46 advanced analytics and personalization.
+## Backlog Giai đoạn 3
+US-41 cổng thanh toán đa nhà cung cấp và tự động hoàn tiền; US-42 trợ lý du lịch AI nâng cao; US-43 tối ưu tuyến và ngân sách; US-44 tích hợp tìm/đặt phương tiện; US-45 đánh giá/cộng đồng có kiểm duyệt; US-46 phân tích và cá nhân hóa nâng cao.
 
-## Sprint 1 goal proposal
-A signed-in user can create a trip, add itinerary items and persist data with authorization. Do not include booking/payment until core trip flow and security are stable.
+## Đề xuất mục tiêu Sprint 1
+Người dùng đã đăng nhập có thể tạo chuyến, thêm mục lịch trình và lưu dữ liệu có kiểm tra quyền. Không đưa đặt chỗ/thanh toán vào trước khi luồng chuyến cốt lõi và bảo mật ổn định.
 
-## Suggested Sprint sequence
-- Sprint 1: auth, trip CRUD, RLS, basic UI.
-- Sprint 2: itinerary, discovery integration and map baseline.
-- Sprint 3: membership/invites, vote, notification.
-- Sprint 4: budget, fund manual entries, split calculation.
-- Sprint 5: AI itinerary draft and quality/security.
-Sprint length/capacity/estimate must be decided by team; sequence is illustrative, not commitment.
+## Trình tự Sprint gợi ý
+- Sprint 1: xác thực, CRUD chuyến, RLS, giao diện cơ bản.
+- Sprint 2: lịch trình, tích hợp khám phá và bản đồ nền.
+- Sprint 3: thành viên/lời mời, bình chọn, thông báo.
+- Sprint 4: ngân sách, ghi quỹ thủ công, tính chia.
+- Sprint 5: bản nháp lịch trình AI và chất lượng/bảo mật.
 
-## Definition of Ready
-Story has user/value, scope, acceptance criteria, dependencies, data/privacy impact, UX states, error cases and estimate.
+Độ dài Sprint/năng lực/ước lượng do nhóm quyết định; trình tự chỉ minh họa, không phải cam kết.
 
-## Definition of Done
-Code reviewed; tests pass; RLS/permission tests pass; analytics/logging as needed; docs updated; acceptance criteria met; no known critical security issue; demoable increment.
+## Definition of Ready (Điều kiện sẵn sàng)
+Story có người dùng/giá trị, phạm vi, tiêu chí chấp nhận, phụ thuộc, tác động dữ liệu/quyền riêng tư, trạng thái UX, trường hợp lỗi và ước lượng.
+
+## Definition of Done (Điều kiện hoàn thành)
+Code được review; test đạt; test RLS/quyền đạt; analytics/logging khi cần; tài liệu cập nhật; tiêu chí chấp nhận đạt; không có lỗi bảo mật nghiêm trọng đã biết; Increment có thể demo.
