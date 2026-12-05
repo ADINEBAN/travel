@@ -1,43 +1,43 @@
-# Admin Web Requirements
+# Yêu cầu Admin Web
 
-## Goal
-Provide a secure operations console for TravelGo platform administration. Admin Web is full-scope product direction, but phase and exact role boundaries require PO approval.
+## Mục tiêu
+Cung cấp bảng điều khiển vận hành an toàn cho nền tảng TravelGo. Admin Web đầy đủ là định hướng sản phẩm, nhưng giai đoạn và ranh giới vai trò cần PO phê duyệt.
 
-## Roles (proposal)
-- Super Admin: manage admin roles, platform configuration and high-risk operations.
-- Content Admin: categories, destinations, editorial collections and moderation.
-- Support Admin: inspect user/trip/booking/payment support context with masked sensitive fields.
-- Finance/Ops Admin: reconciliation and transaction investigation; cannot silently rewrite ledger.
-- Analyst: read-only aggregate reports.
-Role names and separation of duties need PO/security approval.
+## Vai trò đề xuất
+- Super Admin: quản lý vai trò Admin, cấu hình nền tảng và thao tác rủi ro cao.
+- Content Admin: danh mục, điểm đến, bộ sưu tập biên tập và kiểm duyệt.
+- Support Admin: xem ngữ cảnh hỗ trợ user/trip/booking/payment với trường nhạy cảm được che.
+- Finance/Ops Admin: đối soát và điều tra giao dịch; không sửa sổ quỹ âm thầm.
+- Analyst: chỉ xem báo cáo tổng hợp.
+Tên vai trò và phân tách nhiệm vụ cần PO/bảo mật duyệt.
 
-## Functional modules
-1. Dashboard: users, active trips, discovery usage, booking/payment health, incidents.
-2. User management: search, status, account support, role/ban workflow with reason/audit.
-3. Trip/content moderation: reported content, images, reviews and user submissions.
-4. Catalog management: categories, destinations, curated collections, editorial ranking.
-5. Provider management: provider enable/disable, credentials reference, sync jobs, quota/health.
-6. Booking operations: search provider reference/status, reconcile, support notes; no arbitrary status override.
-7. Payment operations: transaction lookup, webhook events, reconciliation, refund request workflow.
-8. Reports: usage, funnel, booking conversion, payment reconciliation, moderation and operational KPIs.
-9. RBAC: role/permission assignment, least privilege, optional approval for high-risk actions.
-10. Audit/configuration: admin action logs, feature flags and controlled configuration.
+## Mô-đun chức năng
+1. Dashboard: người dùng, chuyến đang hoạt động, lượt khám phá, tình trạng booking/payment và sự cố.
+2. Quản lý người dùng: tìm kiếm, trạng thái, hỗ trợ tài khoản, quy trình role/ban kèm lý do/audit.
+3. Kiểm duyệt chuyến/nội dung: nội dung bị báo cáo, ảnh, review và nội dung gửi từ user.
+4. Quản lý danh mục: category, destination, bộ sưu tập tuyển chọn, xếp hạng biên tập.
+5. Quản lý provider: bật/tắt, tham chiếu credentials, job đồng bộ, quota/sức khỏe.
+6. Vận hành booking: tra mã/trạng thái provider, đối soát, ghi chú hỗ trợ; không tự ghi đè trạng thái.
+7. Vận hành payment: tra giao dịch, webhook, đối soát, quy trình yêu cầu refund.
+8. Báo cáo: sử dụng, funnel, chuyển đổi booking, đối soát thanh toán, kiểm duyệt và KPI vận hành.
+9. RBAC: gán vai trò/quyền tối thiểu; có thể yêu cầu phê duyệt thao tác rủi ro cao.
+10. Audit/cấu hình: log thao tác Admin, feature flag và cấu hình có kiểm soát.
 
-## Stories
-- As Super Admin, I can assign role-scoped admin access.
-- As Content Admin, I can curate categories and featured places.
-- As Support Admin, I can investigate reported user issue with limited PII.
-- As Finance/Ops Admin, I can reconcile provider events against transactions.
-- As Analyst, I can view aggregate reports without unnecessary personal data.
+## User Story
+- Super Admin gán quyền Admin theo vai trò.
+- Content Admin quản lý danh mục và địa điểm nổi bật.
+- Support Admin điều tra vấn đề người dùng với PII giới hạn.
+- Finance/Ops Admin đối soát event provider với giao dịch.
+- Analyst xem báo cáo tổng hợp không cần dữ liệu cá nhân dư thừa.
 
-## Acceptance criteria
-- Admin routes and APIs deny non-admin access server-side.
-- Every privileged mutation logs actor, target, action, timestamp, reason and outcome.
-- Sensitive fields are masked unless permission and purpose require access.
-- High-risk actions require confirmation and optionally re-auth/second approval.
-- Admin cannot delete/overwrite immutable payment or fund ledger records.
-- Provider secrets are stored in secret manager; UI only shows masked status.
-- Reports show data freshness and definitions.
+## Tiêu chí chấp nhận
+- Route/API Admin từ chối user thường ở server.
+- Mọi thay đổi đặc quyền ghi actor, target, action, timestamp, reason và outcome.
+- Trường nhạy cảm bị che trừ khi quyền/mục đích cho phép.
+- Thao tác rủi ro cao cần xác nhận và có thể xác thực lại/phê duyệt thứ hai.
+- Admin không xóa/ghi đè bản ghi payment/quỹ bất biến.
+- Secret provider lưu trong secret manager; UI chỉ hiện trạng thái đã che.
+- Báo cáo hiển thị độ mới và định nghĩa dữ liệu.
 
-## Open questions
-Who can suspend users? Is dual approval required for refunds/role grants? Data retention? Export permissions? Support impersonation prohibited by default; if ever allowed it must be time-bound, consented where appropriate and audited.
+## Câu hỏi mở
+Ai được khóa user? Có cần phê duyệt kép refund/gán role? Lưu dữ liệu bao lâu? Quyền export? Mặc định cấm giả danh hỗ trợ; nếu cho phép thì phải có thời hạn, đồng ý phù hợp và audit.
