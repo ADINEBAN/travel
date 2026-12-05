@@ -1,36 +1,36 @@
-# UC-03 – Invite Members
+# UC-03 – Mời thành viên
 
-- **Primary Actor:** Organizer
-- **Secondary Actor:** Invitee
-- **Goal:** Invite people to collaborate on a trip.
-- **Related:** FR-05, FR-06, US-06, US-07
+- **Tác nhân chính:** Người tổ chức
+- **Tác nhân phụ:** Người được mời
+- **Mục tiêu:** Mời mọi người cộng tác trong chuyến đi.
+- **Liên quan:** FR-05, FR-06, US-06, US-07
 
-## Preconditions
-- Organizer is authenticated and has access to trip.
-- Invitation feature is enabled.
+## Điều kiện trước
+- Người tổ chức đã xác thực và có quyền truy cập chuyến.
+- Chức năng mời được bật.
 
-## Trigger
-Organizer selects Invite Members.
+## Điểm kích hoạt
+Người tổ chức chọn Mời thành viên.
 
-## Main Success Scenario
-1. Organizer chooses invite method and enters invitee details.
-2. System validates invite data and Organizer permission.
-3. System creates invitation and displays status/link according to policy.
-4. Invitee opens invitation.
-5. System validates invitation status and expiry.
-6. Invitee accepts.
-7. System creates membership with permitted role.
-8. Trip appears for invitee and invitation status updates.
+## Kịch bản thành công chính
+1. Người tổ chức chọn cách mời và nhập thông tin người được mời.
+2. Hệ thống kiểm tra dữ liệu mời và quyền Người tổ chức.
+3. Hệ thống tạo lời mời và hiển thị trạng thái/liên kết theo chính sách.
+4. Người được mời mở lời mời.
+5. Hệ thống kiểm tra trạng thái và thời hạn lời mời.
+6. Người được mời chấp nhận.
+7. Hệ thống tạo tư cách thành viên với vai trò được phép.
+8. Chuyến đi xuất hiện với người được mời và trạng thái lời mời được cập nhật.
 
-## Alternate / Exception Flows
-- A1: Invalid/expired/revoked invite → deny and explain safe next step.
-- A2: Invitee already a member → show existing membership.
-- A3: Invite delivery fails → show status and allow authorized retry.
-- A4: Organizer revokes invite before acceptance → acceptance is denied.
+## Luồng thay thế / ngoại lệ
+- A1: Lời mời sai/hết hạn/đã thu hồi → từ chối và giải thích bước tiếp theo an toàn.
+- A2: Người được mời đã là thành viên → hiển thị tư cách hiện tại.
+- A3: Gửi lời mời thất bại → hiển thị trạng thái và cho phép thử lại có quyền.
+- A4: Người tổ chức thu hồi trước khi chấp nhận → không cho chấp nhận lời mời.
 
-## Postconditions
-- Success: membership is active with assigned role.
-- Failure: no unauthorized membership is created.
+## Điều kiện sau
+- Thành công: tư cách thành viên hoạt động với vai trò được gán.
+- Thất bại: không tạo tư cách thành viên trái phép.
 
-## Open Questions
-Invite channels, expiration, resend/revoke, member cap, role assignment and join/leave after fund setup require PO confirmation.
+## Câu hỏi mở
+Kênh mời, thời hạn, gửi lại/thu hồi, giới hạn thành viên, gán vai trò và việc tham gia/rời chuyến sau khi thiết lập quỹ cần PO xác nhận.
