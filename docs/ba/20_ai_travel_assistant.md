@@ -1,34 +1,34 @@
-# AI Travel Assistant Requirements
+# Yêu cầu trợ lý du lịch AI
 
-## Scope
-AI full assistant direction: trip planning, itinerary generation, place/food suggestions, budget reasoning, contextual Q&A, route alternatives and weather-aware alternatives when reliable integrations exist.
+## Phạm vi
+Định hướng trợ lý AI đầy đủ: lập kế hoạch chuyến đi, tạo lịch trình, gợi ý địa điểm/ẩm thực, phân tích ngân sách, hỏi đáp theo ngữ cảnh, phương án tuyến đường và lựa chọn thay thế theo thời tiết khi có tích hợp đáng tin.
 
-## Modes
-- MVP: generate editable itinerary draft from destination, dates, budget, preferences, group size and constraints.
-- Phase 3: conversational assistant over trip context; optimize route/budget; suggest alternatives; summarize trip and answer planning questions.
+## Chế độ
+- MVP: tạo bản nháp lịch trình có thể chỉnh sửa từ điểm đến, ngày, ngân sách, sở thích, quy mô nhóm và ràng buộc.
+- Giai đoạn 3: trợ lý hội thoại theo ngữ cảnh chuyến; tối ưu tuyến/ngân sách; gợi ý thay thế; tóm tắt chuyến và trả lời câu hỏi.
 
-## Stories
-- As Organizer, I can ask AI to draft a day-by-day itinerary within budget.
-- As traveler, I can ask why a place is recommended and inspect sources.
-- As user, I can ask for alternative indoor activities if weather changes, when forecast data is available.
-- As user, I can regenerate or edit sections without losing accepted content.
-- As user, I can reject AI suggestions and keep my original plan.
+## User Story
+- Người tổ chức yêu cầu AI tạo lịch trình từng ngày trong ngân sách.
+- Khách du lịch hỏi lý do đề xuất và xem nguồn.
+- Người dùng yêu cầu hoạt động trong nhà thay thế khi thời tiết đổi, nếu có dữ liệu dự báo.
+- Người dùng tạo lại/chỉnh từng phần mà không mất nội dung đã chấp nhận.
+- Người dùng từ chối gợi ý AI và giữ kế hoạch ban đầu.
 
-## Acceptance criteria
-- Inputs are validated and user can control preferences/constraints.
-- Output follows a schema and is labeled as AI-generated draft.
-- Recommendations cite available provider/source records; absent sources are labeled unverified.
-- AI does not fabricate current prices, opening hours, availability, route conditions or booking status.
-- User must explicitly confirm before writing changes to itinerary or initiating booking/payment.
-- Prompt injection from place descriptions/reviews is treated as untrusted content.
-- Quota, timeout, malformed output and provider errors have safe fallback.
-- Sensitive personal data is minimized; retention/provider training settings require review.
+## Tiêu chí chấp nhận
+- Đầu vào được kiểm tra; người dùng kiểm soát sở thích/ràng buộc.
+- Đầu ra theo schema và gắn nhãn bản nháp AI.
+- Gợi ý dẫn nguồn provider/record khi có; nguồn thiếu ghi chưa xác minh.
+- AI không bịa giá, giờ mở cửa, tồn chỗ, điều kiện tuyến đường hoặc trạng thái booking hiện tại.
+- Người dùng xác nhận rõ trước khi ghi lịch trình hoặc bắt đầu booking/payment.
+- Prompt injection từ mô tả/review địa điểm được coi là nội dung không đáng tin.
+- Quota, timeout, output sai định dạng và lỗi provider có phương án dự phòng an toàn.
+- Giảm thiểu dữ liệu cá nhân; lưu giữ/cài đặt huấn luyện của provider cần rà soát.
 
-## Business rules
-- AI is advisory, not authority for safety, payment or booking.
-- Never auto-book, auto-pay, share location or expose another member's data based on AI output.
-- Route optimization respects user constraints and accessible data; distance/time estimates are estimates unless live routing provider supplies them.
-- Recommendations explain uncertainty and allow manual override.
+## Quy tắc nghiệp vụ
+- AI tư vấn, không quyết định an toàn, thanh toán hay đặt chỗ.
+- Không tự đặt, trả tiền, chia sẻ vị trí hoặc lộ dữ liệu thành viên khác dựa trên đầu ra AI.
+- Tối ưu tuyến tôn trọng ràng buộc và dữ liệu; ước lượng khoảng cách/thời gian chỉ là ước lượng trừ khi provider tuyến trực tiếp cung cấp.
+- Gợi ý nêu độ không chắc chắn và cho phép ghi đè thủ công.
 
-## Open questions
-AI provider/model; cost budget; context window; languages; data retention; grounding source; image model; safety policy; evaluation set and quality thresholds.
+## Câu hỏi mở
+Provider/model AI; ngân sách; context window; ngôn ngữ; lưu dữ liệu; nguồn grounding; model ảnh; chính sách an toàn; bộ đánh giá và ngưỡng chất lượng.
