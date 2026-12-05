@@ -1,54 +1,54 @@
-# Acceptance Criteria – Baseline
+# Tiêu chí chấp nhận – Bộ nền tảng
 
-Use Given/When/Then; QA should expand into positive, negative, boundary and permission tests.
+Sử dụng cấu trúc Given/When/Then; QA cần mở rộng thành kiểm thử tích cực, tiêu cực, biên và phân quyền.
 
-## Trip & itinerary
-- Given authenticated user, when valid trip dates/details are submitted, then trip is created and linked to owner.
-- Given end date earlier than start date, when saving, then validation blocks save and explains the issue.
-- Given a user without edit permission, when changing itinerary, then server rejects the request.
-- Given a place result with source/fetched_at, when detail is shown, then source and freshness are visible where provided.
+## Chuyến đi và lịch trình
+- Với người dùng đã xác thực, khi gửi ngày/thông tin chuyến hợp lệ, hệ thống tạo chuyến và liên kết với Owner.
+- Với ngày kết thúc trước ngày bắt đầu, khi lưu, hệ thống chặn và giải thích lỗi.
+- Với người dùng không có quyền sửa, khi thay đổi lịch trình, server từ chối yêu cầu.
+- Với kết quả địa điểm có nguồn/fetched_at, khi hiển thị chi tiết, nguồn và thời điểm cập nhật được thể hiện khi có.
 
-## Discovery
-- Given keyword/category/area, when user searches, then results match supported provider filters.
-- Given provider returns no results/error, then empty/error state and retry/fallback are shown.
-- Given result lacks rating/price/hours, then UI does not invent or imply those fields.
-- Given a user adds a place, then it is linked to the selected trip/day and remains editable.
+## Khám phá
+- Với từ khóa/danh mục/khu vực, khi tìm kiếm, kết quả phù hợp bộ lọc mà nhà cung cấp hỗ trợ.
+- Khi nhà cung cấp không có kết quả/lỗi, hiển thị trạng thái trống/lỗi và thử lại.
+- Khi kết quả thiếu đánh giá/giá/giờ mở cửa, giao diện không bịa hoặc ngụ ý các trường đó.
+- Khi người dùng thêm địa điểm, địa điểm liên kết với chuyến/ngày được chọn và vẫn chỉnh sửa được.
 
-## Vote
-- Given active eligible poll, when member submits allowed vote, then vote is stored once and result count updates.
-- Given closed poll or ineligible user, when voting, then action is rejected with reason.
-- Given poll result, then it is not treated as final itinerary until Organizer confirms.
+## Bình chọn
+- Với bình chọn đang mở và thành viên đủ điều kiện, khi gửi phiếu hợp lệ, phiếu được lưu một lần và số liệu cập nhật.
+- Với bình chọn đã đóng hoặc người không đủ điều kiện, thao tác bị từ chối kèm lý do.
+- Kết quả bình chọn không được coi là lịch trình cuối cho tới khi Người tổ chức xác nhận.
 
-## Budget/fund/split
-- Given Organizer creates fund with eligible members, then each obligation is generated according to approved rule.
-- Given manual contribution is recorded, then status and evidence/reference are stored; pending verification is excluded from confirmed balance.
-- Given expense split, then allocated shares equal expense total after rounding.
-- Given an expense is edited/voided after confirmation, then system creates reversal/adjustment and audit history rather than deleting ledger history.
-- Given trip is settled, then settlement report shows contributions, expenses, balances and unresolved items; surplus/refund behavior follows PO-approved policy.
+## Ngân sách/quỹ/chia khoản
+- Khi Người tổ chức tạo quỹ với thành viên đủ điều kiện, nghĩa vụ được tạo theo quy tắc đã duyệt.
+- Khi ghi khoản góp thủ công, trạng thái và bằng chứng/mã tham chiếu được lưu; chờ xác minh không tính vào số dư xác nhận.
+- Khi chia khoản chi, tổng phần phân bổ bằng tổng chi sau làm tròn.
+- Khi khoản chi đã xác nhận được sửa/hủy, hệ thống tạo đảo/điều chỉnh và lịch sử kiểm toán thay vì xóa lịch sử sổ.
+- Khi quyết toán chuyến, báo cáo hiển thị đóng góp, chi phí, số dư và khoản chưa xử lý; dư/hoàn tiền theo chính sách PO duyệt.
 
-## Booking
-- Given provider offers, when user opens results, then currency, terms, provider and update time are shown where available.
-- Given affiliate click-out, then app labels it as external booking and does not show confirmed status.
-- Given in-app booking request succeeds at provider, then booking reference/status are persisted server-side.
-- Given timeout/unknown provider response, then app shows pending verification and checks status before allowing a retry.
-- Given provider does not support in-app booking, then the in-app purchase action is unavailable and click-out may be offered.
+## Đặt chỗ
+- Khi nhà cung cấp trả lựa chọn, người dùng thấy tiền tệ, điều kiện, nhà cung cấp và thời điểm cập nhật khi có.
+- Với click-out affiliate, ứng dụng ghi rõ đặt chỗ bên ngoài và không hiển thị trạng thái đã xác nhận.
+- Khi yêu cầu đặt trong ứng dụng thành công ở nhà cung cấp, mã booking/trạng thái được lưu ở server.
+- Khi timeout/phản hồi chưa rõ, ứng dụng hiển thị chờ xác minh và kiểm tra trạng thái trước khi cho thử lại.
+- Khi nhà cung cấp không hỗ trợ đặt trong ứng dụng, thao tác mua trong app không khả dụng; có thể cung cấp click-out.
 
-## Payment
-- Given payment is pending/failed/cancelled, then fund confirmed balance is unchanged.
-- Given valid verified payment event, then contribution is confirmed exactly once.
-- Given duplicate webhook, then ledger is not incremented twice.
-- Given refund, then refund is linked to original payment and reflected only after verified status.
+## Thanh toán
+- Khi thanh toán đang chờ/thất bại/hủy, số dư quỹ xác nhận không thay đổi.
+- Khi sự kiện thanh toán hợp lệ đã xác minh, khoản đóng góp được xác nhận đúng một lần.
+- Khi webhook trùng, sổ quỹ không tăng hai lần.
+- Khi hoàn tiền, khoản hoàn liên kết giao dịch gốc và chỉ phản ánh sau khi trạng thái được xác minh.
 
 ## Admin
-- Given non-admin user, when opening admin route/API, then access is denied server-side.
-- Given admin performs sensitive mutation, then actor, action, target, timestamp and outcome are audited.
-- Given admin role lacks permission, then mutation is rejected.
-- Given admin views financial record, then financial ledger is not silently editable.
+- Với người không phải Admin, khi mở route/API quản trị, quyền truy cập bị từ chối ở server.
+- Khi Admin thực hiện thay đổi nhạy cảm, người thao tác, hành động, đối tượng, thời gian và kết quả được ghi nhật ký.
+- Khi vai trò Admin không có quyền, thay đổi bị từ chối.
+- Khi Admin xem bản ghi tài chính, sổ giao dịch không được sửa âm thầm.
 
-## Offline/location/journal/image/AI
-- Given cached trip offline, then itinerary and saved booking references can be viewed with last-sync timestamp.
-- Given offline financial action, then app blocks it and asks user to reconnect.
-- Given location sharing is off/expired/stopped, then no new location is visible to recipients.
-- Given user uploads image, then validation/consent applies and matches are labeled as suggestions with confidence when available.
-- Given AI returns draft, then user can edit/reject; no booking/payment action occurs without explicit confirmation.
-- Given AI/provider failure, then user receives clear error/fallback and no duplicate records are created.
+## Ngoại tuyến/vị trí/nhật ký/ảnh/AI
+- Khi xem chuyến cache ngoại tuyến, lịch trình và mã booking đã lưu xem được kèm thời điểm đồng bộ cuối.
+- Khi thao tác tài chính ngoại tuyến, ứng dụng chặn và yêu cầu kết nối lại.
+- Khi chia sẻ vị trí tắt/hết hạn/dừng, người nhận không thấy vị trí mới.
+- Khi tải ảnh, áp dụng kiểm tra/đồng ý; kết quả được gắn nhãn gợi ý kèm độ tin cậy khi có.
+- Khi AI trả bản nháp, người dùng có thể sửa/từ chối; không đặt chỗ/thanh toán nếu chưa xác nhận.
+- Khi AI/nhà cung cấp lỗi, người dùng nhận thông báo rõ và phương án dự phòng; không tạo bản ghi trùng.
