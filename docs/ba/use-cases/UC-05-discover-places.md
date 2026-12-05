@@ -1,28 +1,28 @@
-# UC-05 – Discover Places
+# UC-05 – Khám phá địa điểm
 
-- **Primary Actor:** Guest / User
-- **Goal:** Find relevant destinations and places.
-- **Related:** FR-02, FR-09, US-03
+- **Tác nhân chính:** Khách / Người dùng
+- **Mục tiêu:** Tìm điểm đến và địa điểm phù hợp.
+- **Liên quan:** FR-02, FR-09, US-03
 
-## Preconditions
-- Explore/search is available; authentication is optional for public content.
+## Điều kiện trước
+- Tính năng khám phá/tìm kiếm khả dụng; nội dung công khai có thể xem mà không cần xác thực.
 
-## Trigger
-User opens Explore or submits a search.
+## Điểm kích hoạt
+Người dùng mở Khám phá hoặc gửi yêu cầu tìm kiếm.
 
-## Main Success Scenario
-1. User enters destination, keyword or category.
-2. System retrieves results and supported filters.
-3. System displays results with available source/freshness context.
-4. User opens a result.
-5. System displays place details and available map/info.
-6. User returns, changes query or starts a permitted trip action.
+## Kịch bản thành công chính
+1. Người dùng nhập điểm đến, từ khóa hoặc danh mục.
+2. Hệ thống lấy kết quả và bộ lọc được hỗ trợ.
+3. Hệ thống hiển thị kết quả kèm nguồn/thông tin cập nhật khi có.
+4. Người dùng mở một kết quả.
+5. Hệ thống hiển thị chi tiết địa điểm và bản đồ/thông tin sẵn có.
+6. Người dùng quay lại, thay đổi truy vấn hoặc bắt đầu thao tác chuyến đi được phép.
 
-## Alternate / Exception Flows
-- A1: No results → show empty state and allow query change.
-- A2: Provider timeout → show retry/fallback state.
-- A3: Stale/uncertain data → label freshness; do not claim current availability.
-- A4: Protected action requires account → prompt login and resume if supported.
+## Luồng thay thế / ngoại lệ
+- A1: Không có kết quả → hiển thị trạng thái trống và cho phép đổi truy vấn.
+- A2: Nhà cung cấp hết thời gian chờ → hiển thị trạng thái thử lại/dự phòng.
+- A3: Dữ liệu cũ/không chắc chắn → ghi rõ thời điểm cập nhật; không khẳng định tình trạng hiện tại.
+- A4: Thao tác được bảo vệ yêu cầu tài khoản → đề nghị đăng nhập và tiếp tục nếu hỗ trợ.
 
-## Postconditions
-- User can inspect public place information; no trip mutation occurs without explicit action.
+## Điều kiện sau
+Người dùng có thể xem thông tin địa điểm công khai; không thay đổi chuyến đi nếu chưa có thao tác xác nhận rõ ràng.
